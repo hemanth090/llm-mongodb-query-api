@@ -17,7 +17,7 @@ A FastAPI backend that converts natural language questions into MongoDB queries 
 2. **Create `.env` file:**
    ```
    MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/dbname
-   DATABASE_NAME=finhub
+   DATABASE_NAME=xxxxx
    GEMINI_API_KEY=your_gemini_api_key
    ```
 
