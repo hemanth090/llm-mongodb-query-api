@@ -1,5 +1,5 @@
 """
-FastAPI - NLP to MongoDB Query API
+FastAPI - LLM to MongoDB Query API
 Uses Gemini LLM for intelligent query parsing.
 READ-ONLY ACCESS ONLY.
 """
@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="NLP to MongoDB Query API",
+    title="LLM to MongoDB Query API",
     description="Ask questions in natural language, powered by Gemini LLM.",
     version="2.0.0",
     lifespan=lifespan
