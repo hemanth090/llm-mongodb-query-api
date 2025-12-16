@@ -38,6 +38,12 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+async def root():
+    """Root endpoint."""
+    return {"message": "LLM to MongoDB Query API", "docs": "/docs", "ask": "/ask?q=your question"}
+
+
 @app.get("/ask")
 async def ask(q: str = Query(..., description="Your question"), limit: int = 20):
     """Ask a question in natural language."""

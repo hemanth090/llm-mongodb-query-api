@@ -28,7 +28,15 @@ class DatabaseService:
         try:
             if not self.mongodb_uri:
                 raise ValueError("MONGODB_URI not set")
-            self._client = MongoClient(self.mongodb_uri, serverSelectionTimeoutMS=5000)
+            
+            # Add SSL options for cloud deployment
+            uri = self.mongodb_uri
+            if "?" in uri:
+                uri += "&tls=true&tlsAllowInvalidCertificates=true"
+            else:
+                uri += "?tls=true&tlsAllowInvalidCertificates=true"
+            
+            self._client = MongoClient(uri, serverSelectionTimeoutMS=5000)
             self._client.admin.command('ping')
             self._db = self._client[self.database_name]
             return True
